@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Random Parol Generator</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 30px;
+            border-radius: 15px;
+            width: 360px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 28px;
+            text-shadow: 1px 1px 4px #000;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            font-size: 18px;
+            border-radius: 8px;
+            border: none;
+            margin-bottom: 15px;
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        input[type="checkbox"] {
+            margin-right: 5px;
+        }
+
+        input[type="number"] {
+            width: 60px;
+            padding: 5px;
+            border-radius: 6px;
+            border: none;
+            text-align: center;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .generate-btn {
+            background: #00e676;
+            color: #000;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .generate-btn:hover {
+            background: #1de9b6;
+        }
+
+        .copy-btn {
+            background: #ffea00;
+            color: #000;
+            width: 100%;
+        }
+
+        .copy-btn:hover {
+            background: #ffd600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🔐 Random Parol</h1>
+    <input type="text" id="password" readonly placeholder="Parol shu yerda chiqadi">
+
+    <div class="controls">
+        <label><input type="checkbox" id="letters" checked> Harflar</label>
+        <label><input type="checkbox" id="numbers" checked> Raqamlar</label>
+        <label><input type="checkbox" id="symbols" checked> Belgilar</label>
+    </div>
+
+    <div class="controls" style="justify-content: center; margin-bottom: 15px;">
+        <label>Uzunlik: <input type="number" id="length" value="12" min="4" max="32"></label>
+    </div>
+
+    <button class="generate-btn" onclick="generatePassword()">Yangi parol</button>
+    <button class="copy-btn" onclick="copyPassword()">📋 Nusxa olish</button>
+</div>
+
+<script>
+    function generatePassword() {
+        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+        const numbers = "0123456789";
+        const symbols = "!@#$%^&*()_+{}[]|:;<>,.?/~`";
+
+        let chars = "";
+        if (document.getElementById("letters").checked) chars += letters;
+        if (document.getElementById("numbers").checked) chars += numbers;
+        if (document.getElementById("symbols").checked) chars += symbols;
+
+        const length = parseInt(document.getElementById("length").value);
+        let password = "";
+
+        if (chars.length === 0) {
+            alert("Iltimos, kamida bitta variantni tanlang!");
+            return;
+        }
+
+        for (let i = 0; i < length; i++) {
+            const randomIndex = Math.floor(Math.random() * chars.length);
+            password += chars[randomIndex];
+        }
+
+        document.getElementById("password").value = password;
+    }
+
+    function copyPassword() {
+        const passwordField = document.getElementById("password");
+        if (!passwordField.value) {
+            alert("Parol hali mavjud emas!");
+            return;
+        }
+
+        passwordField.select();
+        passwordField.setSelectionRange(0, 99999);
+        navigator.clipboard.writeText(passwordField.value)
+            .then(() => alert("Parol nusxa olindi!"))
+            .catch(() => alert("Xatolik yuz berdi."));
+    }
+</script>
+
+</body>
+</html>
